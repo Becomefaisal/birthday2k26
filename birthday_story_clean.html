@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For You, Always — A Birthday Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{
+ --paper:#f5efe4;--paper2:#fffaf1;--ink:#293d36;--muted:#65766b;
+ --coral:#df795f;--pink:#e8a6a2;--lilac:#aaa0c9;--yellow:#e8c978;
+ --green:#7d9881;--line:#d8d0c1;--shadow:0 22px 60px #3c51421c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+ radial-gradient(ellipse at 8% 12%,#e7c8b94a,transparent 28%),
+ radial-gradient(ellipse at 88% 70%,#c9c1df55,transparent 31%),
+ linear-gradient(135deg,#f5efe4,#f2eee5 55%,#f7eee8)}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+button,a{font:inherit}
+.topline{position:fixed;top:0;left:0;right:0;height:3px;z-index:50;background:#d9d0c2}
+#progress{height:100%;width:0;background:var(--coral)}
+.nav{position:fixed;z-index:40;top:18px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand,.sound{pointer-events:auto;background:#f9f4e9df;border:1px solid #d8d0c2;border-radius:30px;padding:9px 13px;color:var(--ink);font:11px 'DM Mono',monospace;letter-spacing:.06em;backdrop-filter:blur(10px)}
+.sound{cursor:pointer;transition:.2s}.sound:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+section{min-height:100svh;padding:105px 24px 85px;display:grid;place-items:center;position:relative;scroll-snap-align:start;isolation:isolate}
+.inner{width:min(1060px,100%);margin:auto;position:relative}
+.kicker{font:11px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin:0 0 20px}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(3.6rem,9vw,8.5rem);line-height:.91;letter-spacing:-.055em;margin:0;color:var(--ink)}
+h1 em{color:var(--coral);font-weight:500}
+h2{font-size:clamp(2.5rem,5vw,4.8rem);line-height:.99;letter-spacing:-.04em;margin:0 0 22px}
+p{line-height:1.85}
+.intro-layout{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:5vw}
+.intro-copy{padding:20px 0}
+.intro-copy .lead{font-size:clamp(1rem,2vw,1.2rem);max-width:490px;color:var(--muted);margin:25px 0}
+.stamp{display:inline-block;border:1px solid var(--coral);color:var(--coral);padding:8px 12px;border-radius:50%;font:10px 'DM Mono',monospace;transform:rotate(-9deg);margin:5px 0 24px}
+.cover-art{height:min(65vh,580px);min-height:370px;position:relative;display:grid;place-items:center}
+.cover-circle{width:min(390px,75vw);aspect-ratio:1;border-radius:50%;background:#e8c978;position:absolute;right:7%;top:10%;box-shadow:inset -18px -18px 0 #d9b85f}
+.cover-photo{width:68%;height:78%;background:#fffaf1;padding:12px 12px 50px;transform:rotate(5deg);box-shadow:var(--shadow);position:relative;z-index:2}
+.cover-photo img{width:100%;height:100%;object-fit:contain;object-position:center;background:#e7d9ca}
+.cover-photo span{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 19px 'Playfair Display',serif}
+.sunburst{position:absolute;font-size:70px;color:var(--coral);top:3%;left:0;animation:spin 25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flower{position:absolute;font-size:48px;right:2%;bottom:4%;color:var(--coral);animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(13deg) translateY(-7px)}}
+.scroll-note{font:10px 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:42px}
+.scroll-note span{display:inline-block;animation:down 1.4s infinite}
+@keyframes down{50%{transform:translateY(6px)}}
+.story{min-height:100svh}
+.story .inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,95px);align-items:center}
+.story:nth-child(even) .inner{direction:rtl}.story:nth-child(even) .inner>*{direction:ltr}
+.story-copy{padding:25px 0;max-width:490px}
+.story-no{font:11px 'DM Mono',monospace;color:var(--coral);letter-spacing:.15em;margin-bottom:25px;display:flex;align-items:center;gap:12px}
+.story-no:after{content:"";height:1px;width:50px;background:var(--coral)}
+.story-copy p{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--muted);max-width:430px;margin:0}
+.story-quote{font:italic 18px 'Playfair Display',serif;color:var(--coral);margin-top:25px!important}
+.photo-stage{position:relative;width:min(100%,490px);margin:auto}
+.photo-back{position:absolute;inset:5% -3% -3% 5%;background:var(--pink);transform:rotate(5deg);transition:transform .6s}
+.story:nth-child(3n) .photo-back{background:var(--lilac)}
+.story:nth-child(3n+1) .photo-back{background:var(--yellow)}
+.photo-frame{position:relative;background:#fffaf1;padding:13px 13px 53px;box-shadow:var(--shadow);transform:rotate(-2deg);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s;z-index:2}
+.photo-stage:hover .photo-frame{transform:rotate(0) translateY(-8px) scale(1.018);box-shadow:0 32px 75px #3c514233}
+.photo-stage:hover .photo-back{transform:rotate(-2deg) translate(7px,5px)}
+.photo-frame img{width:100%;height:clamp(280px,42vw,480px);display:block;object-fit:contain;object-position:center;background:#eee5d9}
+.photo-caption{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:italic 18px 'Playfair Display',serif;color:#66766a}
+.pin{position:absolute;z-index:3;top:-15px;left:48%;width:65px;height:19px;background:#e8c978bd;transform:rotate(-7deg)}
+.doodle{position:absolute;z-index:4;font-size:42px;right:-24px;bottom:4%;transition:transform .35s;filter:drop-shadow(0 4px 3px #3c514222)}
+.photo-stage:hover .doodle{transform:rotate(16deg) scale(1.25)}
+.side-note{position:absolute;right:-12%;top:15%;writing-mode:vertical-rl;font:10px 'DM Mono',monospace;letter-spacing:.16em;color:#8b9382}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .85s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.story-copy.reveal{transition-delay:.08s}
+.ending-card{max-width:850px;margin:auto;padding:clamp(35px,7vw,80px);background:#e5e2d4;border-radius:48% 48% 8px 8px/22% 22% 8px 8px;text-align:center;position:relative;box-shadow:var(--shadow)}
+.ending-card h2{font-size:clamp(3rem,7vw,6.5rem);margin:20px 0}
+.ending-card p{max-width:630px;margin:15px auto;color:#5e7064}
+.ending-card .lastline{font:italic clamp(1.3rem,3vw,2rem) 'Playfair Display',serif;color:var(--coral);margin-top:28px}
+.ending-stars{font-size:26px;letter-spacing:.6em;color:var(--coral);margin:24px 0}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:30px;padding:12px 19px;text-decoration:none;color:var(--ink);font:11px 'DM Mono',monospace;letter-spacing:.08em;margin-top:24px;transition:.25s}
+.btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-3px)}
+/* little animal visitors */
+.visitor-layer{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.visitor{position:absolute;bottom:8vh;font-size:clamp(42px,5vw,65px);pointer-events:auto;cursor:pointer;filter:drop-shadow(0 5px 5px #293d3620);user-select:none;will-change:transform}
+.visitor .speech{position:absolute;bottom:92%;left:50%;transform:translateX(-50%) translateY(7px) scale(.8);background:#fffaf1;border:1px solid #d8d0c1;border-radius:15px 15px 15px 3px;padding:8px 11px;white-space:nowrap;font:11px 'DM Sans',sans-serif;color:var(--ink);opacity:0;transition:.25s;box-shadow:0 5px 18px #293d3615}
+.visitor.say .speech,.visitor:hover .speech{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.visitor.walk-left{animation:walkLeft 12s linear forwards}
+.visitor.walk-right{animation:walkRight 12s linear forwards}
+@keyframes walkLeft{0%{transform:translateX(12vw) translateY(0)}10%{transform:translateX(5vw) translateY(-8px)}20%{transform:translateX(-2vw) translateY(0)}30%{transform:translateX(-10vw) translateY(-7px)}40%{transform:translateX(-18vw) translateY(0)}50%{transform:translateX(-26vw) translateY(-7px)}60%{transform:translateX(-34vw) translateY(0)}70%{transform:translateX(-42vw) translateY(-7px)}80%{transform:translateX(-50vw) translateY(0)}100%{transform:translateX(-115vw) translateY(0)}}
+@keyframes walkRight{0%{transform:translateX(-12vw) translateY(0) scaleX(-1)}10%{transform:translateX(-5vw) translateY(-8px) scaleX(-1)}20%{transform:translateX(2vw) translateY(0) scaleX(-1)}30%{transform:translateX(10vw) translateY(-7px) scaleX(-1)}40%{transform:translateX(18vw) translateY(0) scaleX(-1)}50%{transform:translateX(26vw) translateY(-7px) scaleX(-1)}60%{transform:translateX(34vw) translateY(0) scaleX(-1)}70%{transform:translateX(42vw) translateY(-7px) scaleX(-1)}80%{transform:translateX(50vw) translateY(0) scaleX(-1)}100%{transform:translateX(115vw) translateY(0) scaleX(-1)}}
+.visitor.pop{animation:popIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popIn{0%{transform:translateY(120px) scale(.3) rotate(-20deg)}55%{transform:translateY(-22px) scale(1.18) rotate(8deg)}75%{transform:translateY(5px) scale(.95)}100%{transform:translateY(0) scale(1)}}
+.visitor.wave{animation:wave 2.2s ease-in-out both}
+@keyframes wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-18deg) translateY(-8px)}40%,80%{transform:rotate(18deg) translateY(-8px)}}
+.tap-heart{position:fixed;z-index:45;pointer-events:none;font-size:23px;animation:heartFly .9s ease-out forwards}
+@keyframes heartFly{to{transform:translateY(-65px) scale(1.5);opacity:0}}
+@media(max-width:760px){
+ .intro-layout{grid-template-columns:1fr;gap:0}.intro-copy{text-align:center}.intro-copy .lead{margin:22px auto}.cover-art{height:42vh;min-height:280px;max-height:400px}
+ .cover-circle{width:min(300px,70vw)}.cover-photo{height:83%;width:62%}
+ .story .inner,.story:nth-child(even) .inner{grid-template-columns:1fr;gap:25px;direction:ltr}
+ .story-copy{text-align:center;margin:auto;padding:0 5px}.story-no{justify-content:center}.story-copy p{margin:auto}.story-quote{margin-top:15px!important}
+ .photo-frame img{height:clamp(270px,72vw,410px)}.side-note{right:-7%;font-size:8px}
+ section{padding:95px 22px 75px}
+ .visitor{font-size:44px;bottom:5vh}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+:root{--paper:#ffe5ee;--paper2:#fff7fa;--ink:#65304c;--muted:#84536b;--coral:#c94e7e;--pink:#f4a8c5;--lilac:#d6b9ef;--yellow:#f9d5a5;--line:#e8b9ce;--shadow:0 22px 60px #a54e7929}
+body:before{background:radial-gradient(ellipse at 15% 20%,#ffc1d8,transparent 55%),radial-gradient(ellipse at 85% 75%,#e9c5ff,transparent 55%),linear-gradient(135deg,#fff1f6,#ffd6e7,#fff0f4);background-size:160% 160%;animation:pinkFlow 13s ease-in-out infinite alternate}
+@keyframes pinkFlow{to{background-position:100% 100%}}
+.brand,.sound{background:#fff5fae8;border-color:#e8b9ce}.ending-card{background:#fff0f7}.ending-card p{color:var(--muted)}.cover-circle{background:#f4a8c5;box-shadow:inset -18px -18px 0 #e991b5}.photo-frame,.cover-photo{background:#fffafd}.photo-caption{color:var(--muted)}
+.pink-sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.pink-sky span{position:absolute;bottom:-50px;color:#cf6495;opacity:.25;animation:drift linear infinite}@keyframes drift{to{transform:translate(45px,-115vh) rotate(150deg)}}
+.photo-stage.reveal,.cover-art.reveal{opacity:0;transform:translateY(100px) rotate(-10deg) scale(.72);transition:none}.photo-stage.reveal.in,.cover-art.reveal.in{animation:polaroidDrop 1.25s cubic-bezier(.18,.8,.22,1) both}.story:nth-child(even) .photo-stage.reveal.in{animation-name:polaroidRight}@keyframes polaroidDrop{0%{opacity:0;transform:translate(-65px,110px) rotate(-14deg) scale(.72)}70%{opacity:1;transform:translate(0,-12px) rotate(3deg) scale(1.025)}100%{opacity:1;transform:none}}@keyframes polaroidRight{0%{opacity:0;transform:translate(65px,110px) rotate(14deg) scale(.72)}70%{opacity:1;transform:translate(0,-12px) rotate(-3deg) scale(1.025)}100%{opacity:1;transform:none}}
+.story-copy.in h2{animation:wordReveal .9s .15s both}.story-copy.in p{animation:wordReveal .9s .4s both}.story-copy.in .story-quote{animation-delay:.65s}@keyframes wordReveal{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.pet{position:absolute;left:-180px;width:150px;height:115px;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 5px 3px #9b4d6720)}.pet-facing{display:block;transform:scaleX(var(--face));}.pet svg{overflow:visible}.pet-bubble{position:absolute;z-index:2;bottom:100%;left:50%;transform:translateX(-50%) scale(.7);opacity:0;transition:.25s;white-space:nowrap;background:#fff9fc;border:1px solid #e7a8c1;border-radius:18px;padding:8px 12px;font:12px 'DM Sans',sans-serif;color:#71334f;box-shadow:0 5px 15px #a54e7920}.pet.hello .pet-bubble,.pet:hover .pet-bubble{opacity:1;transform:translateX(-50%) scale(1)}.leg,.pet-tail,.pet-head,.eyes,.ears{transform-box:fill-box;transform-origin:50% 10%}.leg{animation:step .46s ease-in-out infinite alternate}.leg.front,.leg.near-back{animation-direction:alternate-reverse}@keyframes step{from{transform:rotate(-19deg)}to{transform:rotate(19deg)}}.pet-tail{transform-origin:right center;animation:tail .7s ease-in-out infinite alternate}@keyframes tail{to{transform:rotate(16deg)}}.pet-head{animation:nod .46s ease-in-out infinite alternate}@keyframes nod{to{transform:rotate(4deg) translateY(2px)}}.eyes{transform-origin:center;animation:blink 3.8s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.08)}}.rabbit .pet-facing{animation:hop .55s ease-in-out infinite}@keyframes hop{50%{transform:scaleX(var(--face)) translateY(-13px)}}.pet.hello .leg{animation-play-state:paused}.pet.hello .pet-facing{animation-play-state:paused}.pet.waving .near-front{animation:wavePaw .35s ease-in-out infinite alternate;animation-play-state:running}@keyframes wavePaw{from{transform:rotate(-65deg)}to{transform:rotate(-115deg)}}.burst{position:fixed;z-index:60;pointer-events:none;font:24px Georgia;animation:burstOut 1s ease-out forwards}@keyframes burstOut{to{transform:translate(var(--dx),var(--dy)) rotate(90deg) scale(.4);opacity:0}}
+@media(max-width:760px){.pet{scale:.75;transform-origin:bottom center}.pet-bubble{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.photo-stage.reveal,.cover-art.reveal{opacity:1;transform:none}.pink-sky{display:none}}
+</style>
+</head>
+<body>
+<div class="topline"><div id="progress"></div></div>
+<div class="nav"><a class="brand" href="#top">FOR YOU ♡</a><button class="sound" id="soundToggle" type="button" aria-label="Play music">PLAY MUSIC ♪</button></div>
+
+<div class="visitor-layer" id="visitors"></div>
+<section id="top">
+ <div class="inner intro-layout">
+  <div class="intro-copy reveal">
+   
+   
+   <h1>For you,<br><em>always.</em></h1>
+   <p class="lead">A little collection of days, places, laughs and tiny moments that somehow became my favourite story. Scroll slowly — there's no rush when it's us.</p>
+   <a class="btn" href="#memory1">TURN THE FIRST PAGE ↓</a>
+   
+  </div>
+  <div class="cover-art reveal">
+   <div class="cover-circle"></div><div class="sunburst">✳</div>
+   <div class="cover-photo"><img src="1.jpg" alt="Our first photo" onerror="this.style.opacity='.2'"><span>the beginning of us ♡</span></div>
+   <div class="flower">✿</div>
+  </div>
+ </div>
+</section>
+<div id="story"></div>
+<section id="last">
+ <div class="inner reveal">
+  <div class="ending-card">
+   <p class="kicker">THE NEXT CHAPTER IS OURS</p>
+   <div class="ending-stars">✳ ✿ ✳</div>
+   <h2>Still choosing<br><em style="color:var(--coral)">you.</em></h2>
+   <p>I hope we keep finding reasons to laugh until our stomachs hurt, taking the long way home, discovering little cafes, and making ordinary days feel like something worth remembering.</p>
+   <p>I hope we stay curious about each other. I hope we keep being a team. And when life gets a little messy, I hope we never forget that we're on the same side.</p>
+   <div class="lastline">You are my favourite plot twist. I love you, endlessly. ♡</div>
+   <p style="font:11px 'DM Mono',monospace;letter-spacing:.08em;margin-top:25px">HAPPY BIRTHDAY, MY LOVE</p>
+   <a class="btn" href="#top">BACK TO PAGE ONE ↑</a>
+  </div>
+ </div>
+</section>
+<audio id="music" src="music.mp3" autoplay loop preload="auto"></audio>
+<script>
+const items=[
+["The beginning of us ♡","Our first picture together. One photo, and somehow the start of so many of my favourite memories. If I could go back to this day, I would choose you all over again.","I’d pick this day again.","🌷"],
+["My favourite constant","Since day one, you’ve been right there with me. Through the little things, the big things, and all the random moments in between. Life is softer, funnier and brighter with you in it.","My favourite person, every day.","🧸"],
+["The little things","Your smile, your laugh, your expressions, the way you tell a story — I hope you know how much joy you bring into the most ordinary moments.","Please stay this wonderfully you.","🐈"],
+["My safe place","Thank you for listening, understanding, teasing me, and standing beside me. I hope I make you feel as loved, valued and appreciated as you make me feel.","A soft place to land.","🫶"],
+["Our love language: food","Cafe hopping, rating the food like professional critics, and making very serious life decisions over snacks. Honestly, our “mataur dealt by food” policy never fails. 😂 If in doubt, let's eat first and discuss later.","Relationship status: booked another cafe.","🍰"],
+["A collection of tiny adventures","Every silly conversation, spontaneous plan, shared look and quiet moment — I keep them close. It's never really about where we go; it's about getting to go there with you.","The best bits are often unplanned.","🌼"],
+["In case you forget…","You are beautiful in ways that have nothing to do with a mirror. You're thoughtful, strong, funny, and so incredibly special. I hope you see yourself with a little of the love I see you with.","Never be anything less than yourself.","🦋"],
+["My favourite adventure","I don't need every day to be perfect. I just want us to keep choosing each other, learning together, laughing loudly, and finding our way through whatever comes.","Same team. Always.","🐾"],
+["Here's to the next thousand","More pictures, more inside jokes, more food dates, more ridiculous stories, more growing up (but not too much). I hope we stay close, silly, honest and kind to each other.","Let's never run out of stories.","💌"],
+["A promise, not a perfect ending","No matter how many birthdays pass or how many chapters life brings, I hope we keep growing side by side. Thank you for being you, and for being part of my world.","Today, tomorrow, and all the days after.","♡"]
+];
+const root=document.getElementById('story');
+items.forEach((m,i)=>{
+ const n=i+1,s=document.createElement('section');s.className='story';s.id='memory'+n;
+ const copy=`<div class="story-copy reveal"><h2>${m[0]}</h2><p>${m[1]}</p><p class="story-quote">“${m[2]}”</p></div>`;
+ const photo=`<div class="photo-stage reveal"><div class="photo-back"></div><div class="photo-frame"><div class="pin"></div><img src="${n}.jpg" alt="Memory ${n}" loading="lazy"><div class="photo-caption">a moment to keep ♡</div></div><div class="doodle">${m[3]}</div></div>`;
+ s.innerHTML=`<div class="inner">${i%2===0?copy+photo:photo+copy}</div>`;
+ const im=s.querySelector('img');im.addEventListener('error',()=>{im.style.opacity='.18';im.title=`Place ${n}.jpg in this folder`;});
+ root.appendChild(s);
+});
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.16});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+window.addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
+const audio=document.getElementById('music');
+const soundToggle=document.getElementById('soundToggle');
+const gestures=['pointerdown','touchend','keydown'];
+audio.volume=0.8;
+function clearMusicListeners(){gestures.forEach(event=>document.removeEventListener(event,startMusic,true));}
+function updateSoundButton(){soundToggle.textContent=audio.paused?'PLAY MUSIC ♪':'MUSIC ON ♫';soundToggle.setAttribute('aria-label',audio.paused?'Play music':'Pause music');}
+function startMusic(event){if(event && soundToggle.contains(event.target))return;audio.play().then(()=>{clearMusicListeners();updateSoundButton();}).catch(()=>updateSoundButton());}
+gestures.forEach(event=>document.addEventListener(event,startMusic,{capture:true,passive:true}));
+soundToggle.addEventListener('click',()=>{if(audio.paused)startMusic();else{audio.pause();updateSoundButton();}});
+audio.addEventListener('playing',updateSoundButton);
+audio.addEventListener('pause',updateSoundButton);
+audio.addEventListener('canplay',startMusic,{once:true});
+document.addEventListener('DOMContentLoaded',startMusic);
+window.addEventListener('load',startMusic,{once:true});
+// Articulated SVG pets: only the animal faces its travel direction.
+const layer=document.getElementById('visitors');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function petArt(cat){return `<svg viewBox="0 0 150 115" width="150" height="115" aria-hidden="true"><g stroke="#78465a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g class="pet-tail"><path d="M43 76 Q9 78 15 48 Q18 39 25 48" fill="none" stroke-width="9" stroke="${cat?'#e9ad82':'#fff5f5'}"/></g><g class="leg back"><path d="M48 78 L43 100 Q49 106 61 101 L65 80" fill="#f7d8c5"/></g><g class="leg front"><path d="M99 78 L96 101 Q104 106 115 101 L114 78" fill="#f7d8c5"/></g><g class="pet-body"><ellipse cx="76" cy="73" rx="43" ry="26" fill="${cat?'#f4c39f':'#fff5f5'}"/><ellipse cx="79" cy="80" rx="25" ry="15" fill="#fff5ef" stroke="none"/><g class="pet-head">${cat?'<path d="M86 42 L83 12 Q85 7 110 28 L125 12 Q130 9 133 43" fill="#f4c39f"/><path d="M89 32 L90 19 L103 31 M119 31 L127 19 L128 34" fill="#ee91a8" stroke="none"/>':'<g class="ears"><ellipse cx="94" cy="24" rx="10" ry="24" fill="#fff5f5" transform="rotate(-13 94 24)"/><ellipse cx="119" cy="24" rx="10" ry="24" fill="#fff5f5" transform="rotate(12 119 24)"/><ellipse cx="94" cy="23" rx="4" ry="15" fill="#efabc1" stroke="none"/><ellipse cx="119" cy="23" rx="4" ry="15" fill="#efabc1" stroke="none"/></g>'}<ellipse cx="108" cy="52" rx="32" ry="28" fill="${cat?'#f4c39f':'#fff5f5'}"/><g class="eyes" fill="#583344" stroke="none"><ellipse cx="99" cy="49" rx="3" ry="4"/><ellipse cx="121" cy="49" rx="3" ry="4"/></g><ellipse cx="91" cy="59" rx="6" ry="3" fill="#ed91a8" stroke="none"/><ellipse cx="128" cy="59" rx="6" ry="3" fill="#ed91a8" stroke="none"/><path d="M107 55 Q110 52 113 55 L110 58 Z" fill="#b75c78"/><path d="M110 58 Q105 64 102 60 M110 58 Q115 64 118 60" fill="none"/>${cat?'<path d="M82 53 L70 50 M82 59 L69 61 M134 53 L145 50 M134 59 L146 61" fill="none"/>':''}</g></g><g class="leg near-back"><path d="M55 80 L54 101 Q62 107 73 101 L72 80" fill="${cat?'#f4c39f':'#fff5f5'}"/></g><g class="leg near-front"><path d="M103 80 L105 101 Q113 107 124 101 L120 79" fill="${cat?'#f4c39f':'#fff5f5'}"/></g></g></svg>`}
+function burst(x,y,count=12){if(reduced)return;for(let i=0;i<count;i++){const e=document.createElement('i');e.className='burst';e.textContent=['♡','✦','✿','♥'][i%4];e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',(Math.random()-.5)*240+'px');e.style.setProperty('--dy',(-30-Math.random()*170)+'px');e.style.color=['#d85b8a','#a67acb','#e9a04e'][i%3];document.body.append(e);setTimeout(()=>e.remove(),1100)}}
+function guest(){if(document.hidden||reduced||layer.children.length>2)return;const cat=Math.random()>.45, right=Math.random()>.5,peek=Math.random()<.38;const el=document.createElement('button');el.className='pet';el.setAttribute('aria-label',cat?'Say hello to the cat':'Say hello to the bunny');el.innerHTML=`<span class="pet-bubble">${cat?'psst… hi birthday girl!':'a little birthday hop!'}</span><span class="pet-facing">${petArt(cat)}</span>`;el.style.bottom=(3+Math.random()*7)+'vh';el.style.setProperty('--face',right?-1:1);if(!cat)el.classList.add('rabbit');layer.append(el);let width=innerWidth;let start=right?width+160:-160,end=right?-180:width+180,stop=right?width-150:12;let anim=el.animate(peek?[{left:start+'px'},{left:stop+'px',offset:.2},{left:stop+'px',offset:.8},{left:start+'px'}]:[{left:start+'px'},{left:(right?width*.66:width*.22)+'px',offset:.35},{left:(right?width*.66:width*.22)+'px',offset:.55},{left:end+'px'}],{duration:peek?6500:13500,easing:'linear',fill:'forwards'});let t=setTimeout(()=>el.classList.add('hello'),peek?1300:4700);let u=setTimeout(()=>el.classList.remove('hello'),peek?5200:7400);anim.onfinish=()=>{clearTimeout(t);clearTimeout(u);el.remove()};el.onclick=()=>{const r=el.getBoundingClientRect();el.classList.add('hello','waving');el.querySelector('.pet-bubble').textContent='mwah! happy birthday ♡';burst(r.left+r.width/2,r.top);setTimeout(()=>el.classList.remove('waving'),1800)};}
+setTimeout(guest,900);setInterval(guest,5900);
+document.querySelectorAll('.photo-stage').forEach(el=>el.addEventListener('click',e=>burst(e.clientX,e.clientY)));
+document.querySelector('.ending-card').insertAdjacentHTML('beforeend','<br><button class="btn" id="wish">MAKE A BIRTHDAY WISH ✦</button>');document.getElementById('wish').onclick=e=>{for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.35+Math.random()*.5),25),i*130);e.target.textContent='MAY ALL YOUR WISHES COME TRUE ♡'};
+const sky=document.createElement('div');sky.className='pink-sky';document.body.prepend(sky);for(let i=0;i<24;i++){let e=document.createElement('span');e.textContent=['♡','✦','✿','·'][i%4];e.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*28}px;animation-duration:${12+Math.random()*16}s;animation-delay:${-Math.random()*25}s`;sky.append(e)}
+</script>
+</body>
+</html>
